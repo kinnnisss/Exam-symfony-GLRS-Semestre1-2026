@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Enregistrement d’un rendez-vous{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="card-title text-center mb-4">Enregistrement d’un rendez-vous</h3>
+
+                    {# Flash messages #}
+                    {% for label, messages in app.flashes %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+
+                    {{ form_start(form) }}
+
+                    <div class="mb-3">
+                        {{ form_label(form.nom, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.nom, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Diop'}}) }}
+                        {{ form_errors(form.nom) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.prenom, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.prenom, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Amina'}}) }}
+                        {{ form_errors(form.prenom) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.telephone, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.telephone, {'attr': {'class': 'form-control', 'placeholder': 'Ex: 77XXXXXXX'}}) }}
+                        {{ form_errors(form.telephone) }}
+                        <div class="form-text">
+                            Le téléphone sert à retrouver le patient (fixtures).
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.prestation, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.prestation, {'attr': {'class': 'form-select'}}) }}
+                        {{ form_errors(form.prestation) }}
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form_label(form.specialite, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.specialite, {'attr': {'class': 'form-select'}}) }}
+                        {{ form_errors(form.specialite) }}
+                    </div>
+
+                    <div class="d-grid">
+                        {{ form_widget(form.enregistrer, {'attr': {'class': 'btn btn-primary'}}) }}
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
